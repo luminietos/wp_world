@@ -121,59 +121,63 @@ class _ContactLinkPillState extends State<ContactLinkPill> {
               child: InkWell(
                 borderRadius: BorderRadius.circular(999),
                 onTap: _launch,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
-                  curve: Curves.easeOutCubic,
+                child: Center(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeOutCubic,
 
-                  width: double.infinity,
-
-                  constraints: const BoxConstraints(minHeight: 72),
-
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Spacing.xl,
-                    vertical: Spacing.lg,
-                  ),
-
-                  decoration: BoxDecoration(
-                    color: _hovered
-                        ? AppInteractions.hoverOverlay
-                        : colors.surface,
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(
-                      color: _focused
-                          ? AppInteractions.focusBorder.borderSide.color
-                          : colors.primary,
-                      width: _focused
-                          ? AppInteractions.focusBorderWidth
-                          : _hovered
-                          ? AppInteractions.hoverBorderWidth
-                          : AppInteractions.borderWidth,
+                    constraints: BoxConstraints(
+                      minWidth: Responsive.isMobile ? 220 : 180,
+                      maxWidth: Responsive.isTablet ? 240 : 320,
+                      minHeight: 72,
                     ),
-                  ),
 
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        _getIcon(widget.label),
-                        size: IconSizes.inline,
-                        color: colors.primary,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Spacing.xl,
+                      vertical: Spacing.lg,
+                    ),
+
+                    decoration: BoxDecoration(
+                      color: _hovered
+                          ? AppInteractions.hoverOverlay
+                          : colors.surface,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(
+                        color: _focused
+                            ? AppInteractions.focusBorder.borderSide.color
+                            : colors.primary,
+                        width: _focused
+                            ? AppInteractions.focusBorderWidth
+                            : _hovered
+                            ? AppInteractions.hoverBorderWidth
+                            : AppInteractions.borderWidth,
                       ),
+                    ),
 
-                      SizedBox(width: Spacing.sm),
-
-                      Flexible(
-                        child: Text(
-                          widget.label,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodyMedium!
-                              .copyWith(
-                                color: colors.primary,
-                                fontWeight: FontWeight.w600,
-                              ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          _getIcon(widget.label),
+                          size: IconSizes.inline,
+                          color: colors.primary,
                         ),
-                      ),
-                    ],
+
+                        SizedBox(width: Spacing.sm),
+
+                        Flexible(
+                          child: Text(
+                            widget.label,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodyMedium!
+                                .copyWith(
+                                  color: colors.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
