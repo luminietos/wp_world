@@ -231,7 +231,9 @@ class _ContactFormState extends State<ContactForm> {
                         return localizations.formFieldRequired;
                       }
 
-                      if (!value.contains('@')) {
+                      final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+$');
+
+                      if (!emailRegex.hasMatch(value.trim())) {
                         return localizations.errorInvalidEmail;
                       }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:wp_world/helpers/localization_help.dart';
 import 'package:wp_world/l10n/app_localizations.dart';
@@ -31,6 +32,7 @@ class ContactLinksPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ContactLinkPill(
+            id: emailMethod.id,
             label: localizations.getString(emailMethod.labelKey),
             url: emailMethod.url,
             showCat: true,
@@ -42,6 +44,7 @@ class ContactLinksPanel extends StatelessWidget {
             (link) => Padding(
               padding: EdgeInsets.only(bottom: Spacing.md),
               child: ContactLinkPill(
+                id: link.id,
                 label: localizations.getString(link.labelKey),
                 url: link.url,
               ),
@@ -54,12 +57,14 @@ class ContactLinksPanel extends StatelessWidget {
 }
 
 class ContactLinkPill extends StatefulWidget {
+  final String id;
   final String label;
   final String url;
   final bool showCat;
 
   const ContactLinkPill({
     super.key,
+    required this.id,
     required this.label,
     required this.url,
     this.showCat = false,
@@ -73,19 +78,33 @@ class _ContactLinkPillState extends State<ContactLinkPill> {
   bool _hovered = false;
   bool _focused = false;
 
-  IconData _getIcon(String label) {
-    switch (label.toLowerCase()) {
+  Widget _buildIcon(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    switch (widget.id.toLowerCase()) {
       case 'email':
-        return Icons.email_outlined;
+        return Icon(
+          Icons.email_outlined,
+          size: IconSizes.inline,
+          color: colors.primary,
+        );
 
       case 'linkedin':
-        return Icons.business_center_outlined;
+        return FaIcon(
+          FontAwesomeIcons.linkedin,
+          size: IconSizes.inline,
+          color: colors.primary,
+        );
 
       case 'github':
-        return Icons.code;
+        return FaIcon(
+          FontAwesomeIcons.github,
+          size: IconSizes.inline,
+          color: colors.primary,
+        );
 
       default:
-        return Icons.link;
+        return Icon(Icons.link, size: IconSizes.inline, color: colors.primary);
     }
   }
 
@@ -99,6 +118,9 @@ class _ContactLinkPillState extends State<ContactLinkPill> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+
+    // DO NOT CHANGE THIS.
+    // It's acting as the anchor point for the animation.
     const double catSize = 115;
 
     return Stack(
@@ -157,11 +179,7 @@ class _ContactLinkPillState extends State<ContactLinkPill> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          _getIcon(widget.label),
-                          size: IconSizes.inline,
-                          color: colors.primary,
-                        ),
+                        _buildIcon(context),
 
                         SizedBox(width: Spacing.sm),
 
@@ -186,23 +204,22 @@ class _ContactLinkPillState extends State<ContactLinkPill> {
         ),
 
         if (widget.showCat)
-          Positioned.fill(
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: Transform.translate(
-                offset: Offset(0, -(catSize * 0.72)),
-                child: ExcludeSemantics(
-                  child: SizedBox(
-                    width: catSize,
-                    height: catSize,
-                    child: Transform.scale(
-                      scale: 2.5,
-                      child: Lottie.asset(
-                        Theme.of(context).brightness == Brightness.dark
-                            ? 'assets/animations/cat_darkmode.json'
-                            : 'assets/animations/cat_lightmode.json',
-                        repeat: true,
-                      ),
+          Positioned(
+            top: -100,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: ExcludeSemantics(
+                child: SizedBox(
+                  width: catSize,
+                  height: catSize,
+                  child: Transform.scale(
+                    scale: 1.5,
+                    child: Lottie.asset(
+                      Theme.of(context).brightness == Brightness.dark
+                          ? 'assets/animations/cat_darkmode.json'
+                          : 'assets/animations/cat_lightmode.json',
+                      repeat: true,
                     ),
                   ),
                 ),
