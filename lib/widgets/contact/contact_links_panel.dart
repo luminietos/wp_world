@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wp_world/l10n/app_localizations.dart';
+import 'package:lottie/lottie.dart';
 import 'package:wp_world/models/contact/contact_method.dart';
 import 'package:wp_world/models/contact/contact_link.dart';
 import 'package:wp_world/helpers/localization_help.dart';
@@ -7,6 +8,7 @@ import 'package:wp_world/theme/app_interactions.dart';
 import 'package:wp_world/utils/spacing.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:wp_world/utils/icon_sizes.dart';
+import 'package:wp_world/utils/responsive.dart';
 
 class ContactLinksPanel extends StatelessWidget {
   final ContactMethod emailMethod;
@@ -20,42 +22,37 @@ class ContactLinksPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
+    final localizations = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
+    final isMobile = Responsive.isMobile;
+    final animationHeight = isMobile ? 120.0 : 160.0;
 
     return Container(
       padding: EdgeInsets.all(Spacing.lg),
       decoration: BoxDecoration(
-        color: colors.surface,
+        // color: colors.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           //
-          // FUTURE LOTTIE
+          // LOTTIE ANIMATION
           //
-          Container(
-            height: 150,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: colors.surfaceContainer,
-            ),
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.animation,
-                    size: IconSizes.xl,
-                    color: colors.primary,
-                  ),
-                  SizedBox(height: Spacing.sm),
-                  Text(
-                    'Lottie Placeholder',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
+          ExcludeSemantics(
+            // decorative only, not relevant to screen readers
+            child: SizedBox(
+              height: animationHeight,
+              child: Center(
+                child: Lottie.asset(
+                  Theme.of(context).brightness == Brightness.dark
+                      ? 'assets/animations/cat_darkmode.json'
+                      : 'assets/animations/cat_lightmode.json',
+
+                  repeat: true,
+
+                  fit: BoxFit.contain,
+                ),
               ),
             ),
           ),
@@ -63,7 +60,7 @@ class ContactLinksPanel extends StatelessWidget {
           SizedBox(height: Spacing.xl),
 
           ContactLinkPill(
-            label: loc.getString(emailMethod.labelKey),
+            label: localizations.getString(emailMethod.labelKey),
             url: emailMethod.url,
           ),
 
@@ -73,7 +70,7 @@ class ContactLinksPanel extends StatelessWidget {
             (link) => Padding(
               padding: EdgeInsets.only(bottom: Spacing.md),
               child: ContactLinkPill(
-                label: loc.getString(link.labelKey),
+                label: localizations.getString(link.labelKey),
                 url: link.url,
               ),
             ),
