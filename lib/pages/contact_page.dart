@@ -75,6 +75,7 @@ class _ContactPageState extends State<ContactPage> {
     for (final block in blocks) {
       if (block.type == TextBlockType.heading) {
         widgets.add(SectionHeader(headingBlock: block));
+
         widgets.add(SizedBox(height: Spacing.sm));
       } else {
         widgets.add(SectionContent(blocks: [block]));
@@ -90,16 +91,28 @@ class _ContactPageState extends State<ContactPage> {
     final isMobile = Responsive.isMobile;
     final localizations = AppLocalizations.of(context)!;
 
+    final formSection = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const ContactForm(),
+
+        SizedBox(height: Spacing.md),
+
+        Text(
+          localizations.contactResponseTime,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
+    );
+
     if (isMobile) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ContactForm(),
-          Text(
-            localizations.contactResponseTime,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          formSection,
+
           SizedBox(height: Spacing.xl),
+
           ContactLinksPanel(emailMethod: emailMethod, links: contactInfo.links),
         ],
       );
@@ -108,10 +121,12 @@ class _ContactPageState extends State<ContactPage> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(flex: 2, child: ContactForm()),
+        Expanded(flex: 2, child: formSection),
+
         SizedBox(width: Spacing.xl),
-        Expanded(
-          flex: 1,
+
+        SizedBox(
+          width: 300,
           child: ContactLinksPanel(
             emailMethod: emailMethod,
             links: contactInfo.links,

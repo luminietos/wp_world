@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:wp_world/l10n/app_localizations.dart';
 import 'package:lottie/lottie.dart';
-import 'package:wp_world/models/contact/contact_method.dart';
-import 'package:wp_world/models/contact/contact_link.dart';
-import 'package:wp_world/helpers/localization_help.dart';
-import 'package:wp_world/theme/app_interactions.dart';
-import 'package:wp_world/utils/spacing.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'package:wp_world/helpers/localization_help.dart';
+import 'package:wp_world/l10n/app_localizations.dart';
+import 'package:wp_world/models/contact/contact_link.dart';
+import 'package:wp_world/models/contact/contact_method.dart';
+import 'package:wp_world/theme/app_interactions.dart';
 import 'package:wp_world/utils/icon_sizes.dart';
 import 'package:wp_world/utils/responsive.dart';
+import 'package:wp_world/utils/spacing.dart';
 
 class ContactLinksPanel extends StatelessWidget {
   final ContactMethod emailMethod;
@@ -23,43 +24,16 @@ class ContactLinksPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final isMobile = Responsive.isMobile;
-    final animationHeight = isMobile ? 120.0 : 160.0;
 
     return Container(
-      padding: EdgeInsets.all(Spacing.lg),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      padding: EdgeInsets.fromLTRB(Spacing.lg, 110, Spacing.lg, Spacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          //
-          // LOTTIE ANIMATION
-          //
-          ExcludeSemantics(
-            // decorative only, not relevant to screen readers
-            child: SizedBox(
-              height: animationHeight,
-              child: Center(
-                child: Lottie.asset(
-                  Theme.of(context).brightness == Brightness.dark
-                      ? 'assets/animations/cat_darkmode.json'
-                      : 'assets/animations/cat_lightmode.json',
-
-                  repeat: true,
-
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ),
-          ),
-
-          SizedBox(height: Spacing.xl),
-
           ContactLinkPill(
             label: localizations.getString(emailMethod.labelKey),
             url: emailMethod.url,
+            showCat: true,
           ),
 
           SizedBox(height: Spacing.md),
@@ -82,8 +56,14 @@ class ContactLinksPanel extends StatelessWidget {
 class ContactLinkPill extends StatefulWidget {
   final String label;
   final String url;
+  final bool showCat;
 
-  const ContactLinkPill({super.key, required this.label, required this.url});
+  const ContactLinkPill({
+    super.key,
+    required this.label,
+    required this.url,
+    this.showCat = false,
+  });
 
   @override
   State<ContactLinkPill> createState() => _ContactLinkPillState();
@@ -119,71 +99,113 @@ class _ContactLinkPillState extends State<ContactLinkPill> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    const double catSize = 115;
 
-    return Semantics(
-      button: true,
-      label: widget.label,
-      child: Focus(
-        onFocusChange: (focused) {
-          setState(() {
-            _focused = focused;
-          });
-        },
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          onEnter: (_) => setState(() => _hovered = true),
-          onExit: (_) => setState(() => _hovered = false),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(Spacing.xl),
-            onTap: _launch,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              curve: Curves.easeOutCubic,
-              padding: EdgeInsets.symmetric(
-                horizontal: Spacing.lg,
-                vertical: Spacing.md,
-              ),
-              decoration: BoxDecoration(
-                color: _hovered ? AppInteractions.hoverOverlay : colors.surface,
-                borderRadius: BorderRadius.circular(Spacing.xl),
-                border: Border.all(
-                  color: _focused
-                      ? AppInteractions.focusBorder.borderSide.color
-                      : colors.primary,
-                  width: _focused
-                      ? AppInteractions.focusBorderWidth
-                      : _hovered
-                      ? AppInteractions.hoverBorderWidth
-                      : AppInteractions.borderWidth,
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    _getIcon(widget.label),
-                    size: IconSizes.inline,
-                    color: colors.primary,
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.center,
+      children: [
+        Semantics(
+          button: true,
+          label: widget.label,
+          child: Focus(
+            onFocusChange: (focused) {
+              setState(() {
+                _focused = focused;
+              });
+            },
+            child: MouseRegion(
+              cursor: SystemMouseCursors.click,
+              onEnter: (_) => setState(() => _hovered = true),
+              onExit: (_) => setState(() => _hovered = false),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(999),
+                onTap: _launch,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeOutCubic,
+
+                  width: double.infinity,
+
+                  constraints: const BoxConstraints(minHeight: 72),
+
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Spacing.xl,
+                    vertical: Spacing.lg,
                   ),
 
-                  SizedBox(width: Spacing.sm),
-
-                  Flexible(
-                    child: Text(
-                      widget.label,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                        color: colors.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
+                  decoration: BoxDecoration(
+                    color: _hovered
+                        ? AppInteractions.hoverOverlay
+                        : colors.surface,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: _focused
+                          ? AppInteractions.focusBorder.borderSide.color
+                          : colors.primary,
+                      width: _focused
+                          ? AppInteractions.focusBorderWidth
+                          : _hovered
+                          ? AppInteractions.hoverBorderWidth
+                          : AppInteractions.borderWidth,
                     ),
                   ),
-                ],
+
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        _getIcon(widget.label),
+                        size: IconSizes.inline,
+                        color: colors.primary,
+                      ),
+
+                      SizedBox(width: Spacing.sm),
+
+                      Flexible(
+                        child: Text(
+                          widget.label,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodyMedium!
+                              .copyWith(
+                                color: colors.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
         ),
-      ),
+
+        if (widget.showCat)
+          Positioned.fill(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Transform.translate(
+                offset: Offset(0, -(catSize * 0.72)),
+                child: ExcludeSemantics(
+                  child: SizedBox(
+                    width: catSize,
+                    height: catSize,
+                    child: Transform.scale(
+                      scale: 2.5,
+                      child: Lottie.asset(
+                        Theme.of(context).brightness == Brightness.dark
+                            ? 'assets/animations/cat_darkmode.json'
+                            : 'assets/animations/cat_lightmode.json',
+                        repeat: true,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
