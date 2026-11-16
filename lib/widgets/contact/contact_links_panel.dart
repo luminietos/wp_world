@@ -23,14 +23,12 @@ class ContactLinksPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).colorScheme;
     final isMobile = Responsive.isMobile;
     final animationHeight = isMobile ? 120.0 : 160.0;
 
     return Container(
       padding: EdgeInsets.all(Spacing.lg),
       decoration: BoxDecoration(
-        // color: colors.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(

@@ -11,11 +11,15 @@ class Footer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+
     final isMobile = Responsive.isMobile;
     final isTablet = Responsive.isTablet;
     final isDesktop = Responsive.isDesktop;
+
+    final colors = Theme.of(context).colorScheme;
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final footerColor = isDarkMode ? colors.secondary : colors.primary;
 
     final footerPadding = isMobile
         ? Spacing.xxl
@@ -35,7 +39,7 @@ class Footer extends StatelessWidget {
           child: Container(
             width: MediaQuery.of(context).size.width,
             height: 1,
-            color: colors.primary,
+            color: footerColor,
           ),
         ),
 
@@ -49,7 +53,7 @@ class Footer extends StatelessWidget {
           child: Text(
             localizations.wpFooter,
             style: textTheme.bodyLarge!.copyWith(
-              color: colors.primary.withValues(alpha: 0.50), // lowered opacity
+              color: footerColor.withValues(alpha: 0.50), // lowered opacity
             ),
           ),
         ),
