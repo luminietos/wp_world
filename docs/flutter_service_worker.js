@@ -312,7 +312,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "b9c1a981a200ed6fefc00a0d54adbd5b
 "favicon-light-32x32.png": "4c58dd00308d92e93c9b1ea0f6ac2081",
 "favicon.png": "5dcef449791fa27946b3d35ad8803796",
 "flutter.js": "83d881c1dbb6d6bcd6b42e274605b69c",
-"flutter_bootstrap.js": "1a45fe9a73618395ecee7760f84abede",
+"flutter_bootstrap.js": "7c9dd7c12fb1a87164399ed39debfb40",
 "icons/Icon-192.png": "ac9a721a12bbc803b44f645561ecb1e1",
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
