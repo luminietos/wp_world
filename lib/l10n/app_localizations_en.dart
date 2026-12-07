@@ -18,7 +18,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wpFooter => '© 2026 Wilma Paloheimo. All rights reserved.';
 
   @override
-  String get description => 'This is my portfolio.';
+  String get myName => 'Wilma Paloheimo';
+
+  @override
+  String get heroTitle => 'Software Developer';
+
+  @override
+  String get heroDescription =>
+      'Creating accessible, user‑focused digital products & services from concept to code.';
 
   @override
   String get pagesHome => 'Home';
@@ -87,6 +94,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuDescription => 'Where to next?';
 
   @override
+  String get viewMyWork => 'View my work';
+
+  @override
   String get okLabel => 'OK';
 
   @override
@@ -133,6 +143,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeHeroParagraph1 =>
       'I build accessible digital products with Front End code, modern UI design, and thoughtful engineering.';
+
+  @override
+  String get heroBlockWhatTitle => 'What';
+
+  @override
+  String get heroBlockWhatDescription =>
+      'Front End Development, Cross-Platform Design';
+
+  @override
+  String get heroBlockWhoTitle => 'Who';
+
+  @override
+  String get heroBlockWhoDescription =>
+      'Developer, Designer, Accessibility Advocate';
 
   @override
   String get aboutIntroHeading => 'About me';

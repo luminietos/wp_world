@@ -12,26 +12,34 @@
   "@wpFooter": {
     "description": "Footer text"
   },
-  "description": "This is my portfolio.",
-  "@description": {
-    "description": "The description"
+  "myName": "Wilma Paloheimo",
+  "@myName": {
+    "description": "My name"
   },
-"pagesHome": "Home",
-"@pagesHome": {
-  "description": "Home page title"
-},
-"pagesAbout": "About",
-"@pagesAbout": {
-  "description": "About page title"
-},
-"pagesProjects": "Projects",
-"@pagesProjects": {
-  "description": "Projects page title"
-},
-"pagesContact": "Contact",
-"@pagesContact": {
-  "description": "Contact page title"
-},
+  "heroTitle": "Software Developer",
+  "@heroTitle": {
+    "description": "Hero section title"
+  },
+  "heroDescription": "Creating accessible, user‑focused digital products & services from concept to code.",
+  "@heroDescription": {
+    "description": "Hero section description"
+  },
+  "pagesHome": "Home",
+  "@pagesHome": {
+    "description": "Home page title"
+  },
+  "pagesAbout": "About",
+  "@pagesAbout": {
+    "description": "About page title"
+  },
+  "pagesProjects": "Projects",
+  "@pagesProjects": {
+    "description": "Projects page title"
+  },
+  "pagesContact": "Contact",
+  "@pagesContact": {
+    "description": "Contact page title"
+  },
   "themeToggle": "Toggle theme",
   "@themeToggle": {
     "description": "Toggle theme title"
@@ -104,6 +112,10 @@
   "@menuDescription": {
     "description": "Menu description"
   },
+"viewMyWork": "View my work",
+"@viewMyWork": {
+  "description": "View my work button label"
+},
   "okLabel": "OK",
   "@okLabel": {
     "description": "OK button label"
@@ -164,6 +176,22 @@
   "@homeHeroParagraph1": {
     "description": "Home page hero paragraph"
   },
+  "heroBlockWhatTitle": "What",
+  "@heroBlockWhatTitle": {
+    "description": "Hero block title for 'What'"
+  },
+  "heroBlockWhatDescription": "Front End Development, Cross-Platform Design",
+  "@heroBlockWhatDescription": {
+    "description": "Hero block description for 'What'"
+  },
+  "heroBlockWhoTitle": "Who",
+  "@heroBlockWhoTitle": {
+    "description": "Hero block title for 'Who'"
+  },
+  "heroBlockWhoDescription": "Developer, Designer, Accessibility Advocate",
+  "@heroBlockWhoDescription": {
+    "description": "Hero block description for 'Who'"
+  },
   "aboutIntroHeading": "About me",
   "@aboutIntroHeading": {
     "description": "About me heading"
@@ -200,10 +228,10 @@
   "@techStack": {
     "description": "Tech stack label"
   },
-"skillsTitle": "Skills",
-"@skillsTitle": {
-  "description": "Skills section title"
-},
+  "skillsTitle": "Skills",
+  "@skillsTitle": {
+    "description": "Skills section title"
+  },
   "skillCategoryFrontend": "Frontend Development",
   "@skillCategoryFrontend": {
     "description": "Skill category label"

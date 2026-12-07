@@ -116,11 +116,23 @@ abstract class AppLocalizations {
   /// **'© 2026 Wilma Paloheimo. All rights reserved.'**
   String get wpFooter;
 
-  /// The description
+  /// My name
   ///
   /// In en, this message translates to:
-  /// **'This is my portfolio.'**
-  String get description;
+  /// **'Wilma Paloheimo'**
+  String get myName;
+
+  /// Hero section title
+  ///
+  /// In en, this message translates to:
+  /// **'Software Developer'**
+  String get heroTitle;
+
+  /// Hero section description
+  ///
+  /// In en, this message translates to:
+  /// **'Creating accessible, user‑focused digital products & services from concept to code.'**
+  String get heroDescription;
 
   /// Home page title
   ///
@@ -254,6 +266,12 @@ abstract class AppLocalizations {
   /// **'Where to next?'**
   String get menuDescription;
 
+  /// View my work button label
+  ///
+  /// In en, this message translates to:
+  /// **'View my work'**
+  String get viewMyWork;
+
   /// OK button label
   ///
   /// In en, this message translates to:
@@ -343,6 +361,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I build accessible digital products with Front End code, modern UI design, and thoughtful engineering.'**
   String get homeHeroParagraph1;
+
+  /// Hero block title for 'What'
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get heroBlockWhatTitle;
+
+  /// Hero block description for 'What'
+  ///
+  /// In en, this message translates to:
+  /// **'Front End Development, Cross-Platform Design'**
+  String get heroBlockWhatDescription;
+
+  /// Hero block title for 'Who'
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get heroBlockWhoTitle;
+
+  /// Hero block description for 'Who'
+  ///
+  /// In en, this message translates to:
+  /// **'Developer, Designer, Accessibility Advocate'**
+  String get heroBlockWhoDescription;
 
   /// About me heading
   ///

@@ -12,9 +12,17 @@
   "@wpFooter": {
     "description": "Alatunnisteen teksti"
   },
-  "description": "Tämä on portfolioni.",
-  "@description": {
-    "description": "Kuvaus"
+  "myName": "Wilma Paloheimo",
+  "@myName": {
+    "description": "Nimeni"
+  },
+  "heroTitle": "Ohjelmistokehittäjä",
+  "@heroTitle": {
+    "description": "Hero-osan otsikko"
+  },
+  "heroDescription": "Luon saavutettavia, käyttäjäkeskeisiä digitaalisia tuotteita & palveluita konseptista koodiin.",
+  "@heroDescription": {
+    "description": "Hero-osan kuvaus"
   },
   "pagesHome": "Koti",
   "@pagesHome": {
@@ -104,6 +112,10 @@
   "@menuDescription": {
     "description": "Valikon kuvaus"
   },
+  "viewMyWork": "Kurkkaa töitäni",
+  "@viewMyWork": {
+    "description": "Kurkkaa töitäni -nappi"
+  },
   "okLabel": "OK",
   "@okLabel": {
     "description": "OK-napin otsikko"
@@ -145,8 +157,17 @@
     "description": "Sivun kehys"
   },
   "accessibilityHeading": "Saavutettavuuslupaus",
+  "@accessibilityHeading": {
+    "description": "Saavutettavuuslupauksen otsikko"
+  },
   "accessibilityParagraph1": "Tämä portfolio noudattaa WCAG 2.2 AA -ohjeita ja pyrkii tarjoamaan inklusiivisen käyttökokemuksen.",
+  "@accessibilityParagraph1": {
+    "description": "Saavutettavuuslupauksen ensimmäinen kappale"
+  },
   "accessibilityParagraph2": "Kaikki sisältö on semanttista, rakenteellista ja optimoitu apuvälineille.",
+  "@accessibilityParagraph2": {
+    "description": "Saavutettavuuslupauksen toinen kappale"
+  },
   "homeHeroHeading": "Hei, olen Wilma — suunnittelija ja kehittäjä",
   "@homeHeroHeading": {
     "description": "Koti-sivun hero-otsikko"
@@ -154,6 +175,22 @@
   "homeHeroParagraph1": "Rakennan saavutettavia digitaalisia tuotteita Front End koodilla, modernilla UI-suunnittelulla ja harkitulla ohjelmistokehityksellä.",
   "@homeHeroParagraph1": {
     "description": "Koti-sivun hero-kappale"
+  },
+  "heroBlockWhatTitle": "Mitä",
+  "@heroBlockWhatTitle": {
+    "description": "Hero-lohkon otsikko 'Mitä'"
+  },
+  "heroBlockWhoTitle": "Kuka",
+  "@heroBlockWhoTitle": {
+    "description": "Hero-lohkon otsikko 'Kuka'"
+  },
+  "heroBlockWhoDescription": "Kehittäjä, Suunnittelija, Saavutettavuusvälittäjä",
+  "@heroBlockWhoDescription": {
+    "description": "Hero-lohkon kuvaus 'Kuka' osaa varten"
+  },
+  "heroBlockWhatDescription": "Front End kehitys, Cross-Platform suunnittelu",
+  "@heroBlockWhatDescription": {
+    "description": "Hero-lohkon kuvaus 'Mitä' osaa varten"
   },
   "aboutIntroHeading": "Tietoa minusta",
   "@aboutIntroHeading": {

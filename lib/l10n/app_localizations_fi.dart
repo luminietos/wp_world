@@ -18,7 +18,14 @@ class AppLocalizationsFi extends AppLocalizations {
   String get wpFooter => '© 2026 Wilma Paloheimo. Kaikki oikeudet pidätetään.';
 
   @override
-  String get description => 'Tämä on portfolioni.';
+  String get myName => 'Wilma Paloheimo';
+
+  @override
+  String get heroTitle => 'Ohjelmistokehittäjä';
+
+  @override
+  String get heroDescription =>
+      'Luon saavutettavia, käyttäjäkeskeisiä digitaalisia tuotteita & palveluita konseptista koodiin.';
 
   @override
   String get pagesHome => 'Koti';
@@ -87,6 +94,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get menuDescription => 'Minne seuraavaksi?';
 
   @override
+  String get viewMyWork => 'Kurkkaa töitäni';
+
+  @override
   String get okLabel => 'OK';
 
   @override
@@ -134,6 +144,20 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get homeHeroParagraph1 =>
       'Rakennan saavutettavia digitaalisia tuotteita Front End koodilla, modernilla UI-suunnittelulla ja harkitulla ohjelmistokehityksellä.';
+
+  @override
+  String get heroBlockWhatTitle => 'Mitä';
+
+  @override
+  String get heroBlockWhatDescription =>
+      'Front End kehitys, Cross-Platform suunnittelu';
+
+  @override
+  String get heroBlockWhoTitle => 'Kuka';
+
+  @override
+  String get heroBlockWhoDescription =>
+      'Kehittäjä, Suunnittelija, Saavutettavuusvälittäjä';
 
   @override
   String get aboutIntroHeading => 'Tietoa minusta';
