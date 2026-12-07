@@ -4,6 +4,7 @@ import 'package:wp_world/widgets/layout/footer.dart';
 import 'package:wp_world/widgets/layout/header.dart';
 import 'package:wp_world/widgets/mobile_drawer.dart';
 import 'package:wp_world/widgets/layout/page_wrapper.dart';
+import 'package:wp_world/widgets/layout/floating_header.dart';
 
 @RoutePage()
 class AppShellPage extends StatelessWidget {

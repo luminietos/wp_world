@@ -6,6 +6,7 @@ import 'package:wp_world/pages/home_page.dart';
 import 'package:wp_world/pages/about_page.dart';
 import 'package:wp_world/pages/projects_page.dart';
 import 'package:wp_world/pages/case_study_page.dart';
+import 'package:wp_world/pages/portfolio_page.dart';
 import 'package:wp_world/pages/contact_page.dart';
 import 'package:wp_world/widgets/layout/app_shell.dart';
 import 'package:wp_world/router/transitions.dart'; // custom transition
@@ -18,14 +19,17 @@ class AppRouter extends _$AppRouter {
 
   @override
   List<AutoRoute> get routes => [
-    // Shell route: persistent Scaffold + Header + PageWrapper
-    AutoRoute(
-      page: AppShellRoute.page,
+    // Shell route: persistent Scaffold + Header + PageWrapper'
+    CustomRoute(
+      page: PortfolioRoute.page,
       path: '/',
+      initial: true,
       maintainState: true,
+      transitionsBuilder: noOverlayFadeTransition,
+      durationInMilliseconds: 100,
       children: [
         CustomRoute(
-          page: HomeRoute.page,
+          page: PortfolioRoute.page,
           path: '',
           initial: true,
           maintainState: true,
@@ -33,39 +37,55 @@ class AppRouter extends _$AppRouter {
           durationInMilliseconds: 100,
           // reverseDurationInMilliseconds: 100,
         ),
-        CustomRoute(
-          page: ProjectsRoute.page,
-          path: 'projects',
-          maintainState: true,
-          transitionsBuilder: noOverlayFadeTransition,
-          durationInMilliseconds: 100,
-          // reverseDurationInMilliseconds: 100,
-        ),
-        CustomRoute(
-          page: CaseStudyRoute.page,
-          path: 'projects/:slug',
-          maintainState: true,
-          transitionsBuilder: noOverlayFadeTransition,
-          durationInMilliseconds: 100,
-        ),
-
-        CustomRoute(
-          page: AboutRoute.page,
-          path: 'about',
-          maintainState: true,
-          transitionsBuilder: noOverlayFadeTransition,
-          durationInMilliseconds: 100,
-          // reverseDurationInMilliseconds: 100,
-        ),
-        CustomRoute(
-          page: ContactRoute.page,
-          path: 'contact',
-          maintainState: true,
-          transitionsBuilder: noOverlayFadeTransition,
-          durationInMilliseconds: 100,
-          // reverseDurationInMilliseconds: 100,
-        ),
       ],
     ),
+    // AutoRoute(
+    //   page: AppShellRoute.page,
+    //   path: '/',
+    //   maintainState: true,
+    //   children: [
+    //     // CustomRoute(
+    //     //   page: HomeRoute.page,
+    //     //   path: '',
+    //     //   initial: true,
+    //     //   maintainState: true,
+    //     //   transitionsBuilder: noOverlayFadeTransition,
+    //     //   durationInMilliseconds: 100,
+    //     //   // reverseDurationInMilliseconds: 100,
+    //     // ),
+    //     CustomRoute(
+    //       page: ProjectsRoute.page,
+    //       path: 'projects',
+    //       maintainState: true,
+    //       transitionsBuilder: noOverlayFadeTransition,
+    //       durationInMilliseconds: 100,
+    //       // reverseDurationInMilliseconds: 100,
+    //     ),
+    //     CustomRoute(
+    //       page: CaseStudyRoute.page,
+    //       path: 'projects/:slug',
+    //       maintainState: true,
+    //       transitionsBuilder: noOverlayFadeTransition,
+    //       durationInMilliseconds: 100,
+    //     ),
+
+    //     CustomRoute(
+    //       page: AboutRoute.page,
+    //       path: 'about',
+    //       maintainState: true,
+    //       transitionsBuilder: noOverlayFadeTransition,
+    //       durationInMilliseconds: 100,
+    //       // reverseDurationInMilliseconds: 100,
+    //     ),
+    //     CustomRoute(
+    //       page: ContactRoute.page,
+    //       path: 'contact',
+    //       maintainState: true,
+    //       transitionsBuilder: noOverlayFadeTransition,
+    //       durationInMilliseconds: 100,
+    //       // reverseDurationInMilliseconds: 100,
+    //     ),
+    //   ],
+    // ),
   ];
 }

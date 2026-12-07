@@ -65,7 +65,6 @@ class _AppRootState extends State<_AppRoot> {
 
       theme: ThemeData(
         brightness: Brightness.light,
-        fontFamily: 'NotoSans',
         colorScheme: AppColorScheme.light,
         textTheme: AppTextTheme.textTheme,
         useMaterial3: true,
@@ -73,7 +72,6 @@ class _AppRootState extends State<_AppRoot> {
 
       darkTheme: ThemeData(
         brightness: Brightness.dark,
-        fontFamily: 'NotoSans',
         colorScheme: AppColorScheme.dark,
         textTheme: AppTextTheme.textTheme,
         useMaterial3: true,

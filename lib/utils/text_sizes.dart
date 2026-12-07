@@ -1,3 +1,6 @@
+// ONLY STORES TEXT SIZES FOR DIFFERENT DEVICES. DO NOT ADD ANYTHING ELSE HERE.
+// AKA stores raw font sizes for the design system.
+
 class TextSizes {
   // MOBILE
   static double get h1Mobile => 32.0;
