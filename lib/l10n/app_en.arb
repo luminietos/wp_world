@@ -16,22 +16,22 @@
   "@description": {
     "description": "The description"
   },
-  "pagesHome": "Home",
-  "@pagesHome": {
-    "description": "Home page title"
-  },
-  "pagesAbout": "About",
-  "@pagesAbout": {
-    "description": "About page title"
-  },
-  "pagesProjects": "Projects",
-  "@pagesProjects": {
-    "description": "Projects page title"
-  },
-  "pagesContact": "Contact",
-  "@pagesContact": {
-    "description": "Contact page title"
-  },
+"pagesHome": "Home",
+"@pagesHome": {
+  "description": "Home page title"
+},
+"pagesAbout": "About",
+"@pagesAbout": {
+  "description": "About page title"
+},
+"pagesProjects": "Projects",
+"@pagesProjects": {
+  "description": "Projects page title"
+},
+"pagesContact": "Contact",
+"@pagesContact": {
+  "description": "Contact page title"
+},
   "themeToggle": "Toggle theme",
   "@themeToggle": {
     "description": "Toggle theme title"
@@ -200,10 +200,10 @@
   "@techStack": {
     "description": "Tech stack label"
   },
-  "skillsTitle": "Skills",
-  "@skillsTitle": {
-    "description": "Skills section title"
-  },
+"skillsTitle": "Skills",
+"@skillsTitle": {
+  "description": "Skills section title"
+},
   "skillCategoryFrontend": "Frontend Development",
   "@skillCategoryFrontend": {
     "description": "Skill category label"

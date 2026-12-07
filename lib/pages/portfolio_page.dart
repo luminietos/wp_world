@@ -1,7 +1,9 @@
-//  ONE-PAGE PORTFOLIO WITH EVERYTHING
+// ONE-PAGE PORTFOLIO WITH EVERYTHING
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+
+import 'package:wp_world/models/navigation/portfolio_section.dart';
 
 import 'package:wp_world/widgets/layout/floating_header.dart';
 import 'package:wp_world/widgets/layout/footer.dart';
@@ -28,40 +30,181 @@ class _PortfolioPageState extends State<PortfolioPage> {
   final GlobalKey _skillsKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
 
-  Future<void> _scrollToSection(GlobalKey key) async {
+  PortfolioSection _activeSection =
+      PortfolioSection.home;
+
+  bool _headerVisible = true;
+
+  double _lastOffset = 0;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _scrollController.addListener(
+      _handleScroll,
+    );
+  }
+
+  Future<void> _scrollToSection(
+    GlobalKey key,
+  ) async {
     final context = key.currentContext;
 
     if (context == null) return;
 
     await Scrollable.ensureVisible(
       context,
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeInOut,
+      duration: const Duration(
+        milliseconds: 500,
+      ),
+      curve: Curves.easeInOutCubic,
     );
+  }
+
+  void _handleScroll() {
+    final currentOffset =
+        _scrollController.offset;
+
+    //
+    // HEADER VISIBILITY
+    //
+    if (currentOffset <= 0) {
+      if (!_headerVisible) {
+        setState(() {
+          _headerVisible = true;
+        });
+      }
+
+      _lastOffset = currentOffset;
+    } else if (currentOffset > _lastOffset) {
+      if (_headerVisible) {
+        setState(() {
+          _headerVisible = false;
+        });
+      }
+    } else {
+      if (!_headerVisible) {
+        setState(() {
+          _headerVisible = true;
+        });
+      }
+    }
+
+    _lastOffset = currentOffset;
+
+    _updateActiveSection();
+  }
+
+  void _updateActiveSection() {
+    final sections = [
+      (
+        PortfolioSection.home,
+        _heroKey,
+      ),
+      (
+        PortfolioSection.projects,
+        _projectsKey,
+      ),
+      (
+        PortfolioSection.about,
+        _aboutKey,
+      ),
+      (
+        PortfolioSection.skills,
+        _skillsKey,
+      ),
+      (
+        PortfolioSection.contact,
+        _contactKey,
+      ),
+    ];
+
+    double closestDistance =
+        double.infinity;
+
+    PortfolioSection closestSection =
+        PortfolioSection.home;
+
+    for (final section in sections) {
+      final context =
+          section.$2.currentContext;
+
+      if (context == null) continue;
+
+      final renderBox =
+          context.findRenderObject()
+              as RenderBox?;
+
+      if (renderBox == null) continue;
+
+      final position =
+          renderBox.localToGlobal(
+            Offset.zero,
+          );
+
+      final distance =
+          position.dy.abs();
+
+      if (distance <
+          closestDistance) {
+        closestDistance =
+            distance;
+
+        closestSection =
+            section.$1;
+      }
+    }
+
+    if (closestSection !=
+        _activeSection) {
+      setState(() {
+        _activeSection =
+            closestSection;
+      });
+    }
   }
 
   @override
   void dispose() {
+    _scrollController.removeListener(
+      _handleScroll,
+    );
+
     _scrollController.dispose();
+
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(
+    BuildContext context,
+  ) {
     return Scaffold(
       body: Stack(
         children: [
           SingleChildScrollView(
-            controller: _scrollController,
+            controller:
+                _scrollController,
             child: Column(
               children: [
-                HeroSection(key: _heroKey),
+                HeroSection(
+                  key: _heroKey,
+                ),
 
-                ProjectsSection(key: _projectsKey),
+                ProjectsSection(
+                  key: _projectsKey,
+                ),
 
-                AboutSection(key: _aboutKey, skillsKey: _skillsKey),
+                AboutSection(
+                  key: _aboutKey,
+                  skillsKey:
+                      _skillsKey,
+                ),
 
-                ContactSection(key: _contactKey),
+                ContactSection(
+                  key: _contactKey,
+                ),
 
                 const Footer(),
               ],
@@ -69,11 +212,35 @@ class _PortfolioPageState extends State<PortfolioPage> {
           ),
 
           FloatingHeader(
-            onHomeTap: () => _scrollToSection(_heroKey),
-            onProjectsTap: () => _scrollToSection(_projectsKey),
-            onAboutTap: () => _scrollToSection(_aboutKey),
-            onSkillsTap: () => _scrollToSection(_skillsKey),
-            onContactTap: () => _scrollToSection(_contactKey),
+            activeSection:
+                _activeSection,
+            visible:
+                _headerVisible,
+
+            onHomeTap: () =>
+                _scrollToSection(
+                  _heroKey,
+                ),
+
+            onProjectsTap:
+                () => _scrollToSection(
+                  _projectsKey,
+                ),
+
+            onAboutTap: () =>
+                _scrollToSection(
+                  _aboutKey,
+                ),
+
+            onSkillsTap:
+                () => _scrollToSection(
+                  _skillsKey,
+                ),
+
+            onContactTap:
+                () => _scrollToSection(
+                  _contactKey,
+                ),
           ),
         ],
       ),
