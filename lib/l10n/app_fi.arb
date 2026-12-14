@@ -242,6 +242,10 @@
   "@myJourney": {
     "description": "Minusta-sivun lohkon otsikko"
   },
+  "myJourneyDescr": "Tässä on aikajana opinnoistani ja työkokemuksestani.",
+  "@myJourneyDescr": {
+    "description": "Minusta-sivun aikajanan kuvaus"
+  },
   "mySkills": "Osaamiseni",
   "@mySkills": {
     "description": "Minusta-sivun taitojen otsikko"

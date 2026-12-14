@@ -446,6 +446,12 @@ abstract class AppLocalizations {
   /// **'My journey'**
   String get myJourney;
 
+  /// About me timeline description
+  ///
+  /// In en, this message translates to:
+  /// **'Here is a timeline of my studies and professional experience.'**
+  String get myJourneyDescr;
+
   /// About me skills heading
   ///
   /// In en, this message translates to:

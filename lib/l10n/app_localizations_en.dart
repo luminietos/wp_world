@@ -195,6 +195,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myJourney => 'My journey';
 
   @override
+  String get myJourneyDescr =>
+      'Here is a timeline of my studies and professional experience.';
+
+  @override
   String get mySkills => 'My skills';
 
   @override

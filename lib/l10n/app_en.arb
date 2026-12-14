@@ -238,10 +238,14 @@
   "@aboutIntroParagraph2": {
     "description": "About me paragraph"
   },
-  "myJourney": "My journey",
-  "@myJourney": {
-    "description": "About me timeline heading"
-  },
+"myJourney": "My journey",
+"@myJourney": {
+  "description": "About me timeline heading"
+},
+"myJourneyDescr": "Here is a timeline of my studies and professional experience.",
+"@myJourneyDescr": {
+  "description": "About me timeline description"
+},
   "mySkills": "My skills",
   "@mySkills": {
     "description": "About me skills heading"

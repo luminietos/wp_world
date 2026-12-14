@@ -196,6 +196,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get myJourney => 'Minun matkani';
 
   @override
+  String get myJourneyDescr =>
+      'Tässä on aikajana opinnoistani ja työkokemuksestani.';
+
+  @override
   String get mySkills => 'Osaamiseni';
 
   @override
