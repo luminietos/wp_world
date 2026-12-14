@@ -18,6 +18,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get wpFooter => '© 2026 Wilma Paloheimo. Kaikki oikeudet pidätetään.';
 
   @override
+  String get footerLabel => 'Alatunniste';
+
+  @override
   String get myName => 'Wilma Paloheimo';
 
   @override

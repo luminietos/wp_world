@@ -29,36 +29,38 @@ class Footer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-
     final colors = Theme.of(context).colorScheme;
-
     final isMobile = Responsive.width() < 600;
 
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: colors.onSurface, width: 1)),
-      ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: isMobile ? Spacing.lg : Spacing.xxl,
-          vertical: Spacing.lg,
+    return Semantics(
+      container: true,
+      label: localizations.footerLabel, // Accessibility label
+      child: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: colors.onSurface, width: 1)),
         ),
-        child: isMobile
-            ? _MobileFooter(
-                localizations: localizations,
-                onEmailTap: onEmailTap,
-                onProjectsTap: onProjectsTap,
-                onLinkedInTap: onLinkedInTap,
-                onGitHubTap: onGitHubTap,
-              )
-            : _DesktopFooter(
-                localizations: localizations,
-                onEmailTap: onEmailTap,
-                onProjectsTap: onProjectsTap,
-                onLinkedInTap: onLinkedInTap,
-                onGitHubTap: onGitHubTap,
-              ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: isMobile ? Spacing.lg : Spacing.xxl,
+            vertical: Spacing.lg,
+          ),
+          child: isMobile
+              ? _MobileFooter(
+                  localizations: localizations,
+                  onEmailTap: onEmailTap,
+                  onProjectsTap: onProjectsTap,
+                  onLinkedInTap: onLinkedInTap,
+                  onGitHubTap: onGitHubTap,
+                )
+              : _DesktopFooter(
+                  localizations: localizations,
+                  onEmailTap: onEmailTap,
+                  onProjectsTap: onProjectsTap,
+                  onLinkedInTap: onLinkedInTap,
+                  onGitHubTap: onGitHubTap,
+                ),
+        ),
       ),
     );
   }
@@ -241,21 +243,29 @@ class _FooterTextLinkState extends State<_FooterTextLink> {
             _hovering = false;
           });
         },
-        child: InkWell(
-          onTap: widget.onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            decoration: BoxDecoration(
-              border: Border(
-                bottom: BorderSide(
-                  color: showUnderline ? colors.onSurface : Colors.transparent,
-                  width: 0.5,
+
+        child: Semantics(
+          button: true,
+          link: true,
+          label: widget.label,
+          child: InkWell(
+            onTap: widget.onTap,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 150),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: showUnderline
+                        ? colors.onSurface
+                        : Colors.transparent,
+                    width: 0.5,
+                  ),
                 ),
               ),
-            ),
-            child: Text(
-              widget.label,
-              style: Theme.of(context).textTheme.bodyMedium,
+              child: Text(
+                widget.label,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
             ),
           ),
         ),

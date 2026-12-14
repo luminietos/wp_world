@@ -12,6 +12,10 @@
   "@wpFooter": {
     "description": "Alatunnisteen teksti"
   },
+  "footerLabel": "Alatunniste",
+  "@footerLabel": {
+    "description": "Alatunnisteen otsikko"
+  },
   "myName": "Wilma Paloheimo",
   "@myName": {
     "description": "Nimeni"

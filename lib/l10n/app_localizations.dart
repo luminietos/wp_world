@@ -116,6 +116,12 @@ abstract class AppLocalizations {
   /// **'© 2026 Wilma Paloheimo. All rights reserved.'**
   String get wpFooter;
 
+  /// Footer label
+  ///
+  /// In en, this message translates to:
+  /// **'Footer'**
+  String get footerLabel;
+
   /// My name
   ///
   /// In en, this message translates to:

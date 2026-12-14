@@ -18,6 +18,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wpFooter => '© 2026 Wilma Paloheimo. All rights reserved.';
 
   @override
+  String get footerLabel => 'Footer';
+
+  @override
   String get myName => 'Wilma Paloheimo';
 
   @override
