@@ -320,6 +320,18 @@ abstract class AppLocalizations {
   /// **'Invalid email address'**
   String get errorInvalidEmail;
 
+  /// Shown when an external link could not be opened
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open {label}.'**
+  String unableToOpenLink(String label);
+
+  /// Shown when an exception occurs while opening an external link
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while opening {label}. Please try again.'**
+  String errorOpeningLink(String label);
+
   /// Label for the responsive grid layout
   ///
   /// In en, this message translates to:

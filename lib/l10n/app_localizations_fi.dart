@@ -21,7 +21,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get myName => 'Wilma Paloheimo';
 
   @override
-  String get heroTitle => 'Ohjelmistokehittäjä';
+  String get heroTitle => 'Ohjelmisto­­­kehittäjä';
 
   @override
   String get heroDescription =>
@@ -120,6 +120,16 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get errorInvalidEmail => 'Virheellinen sähköpostiosoite';
+
+  @override
+  String unableToOpenLink(String label) {
+    return 'Ei voida avata $label.';
+  }
+
+  @override
+  String errorOpeningLink(String label) {
+    return 'Jotain meni vikaan avattaessa $label. Yritä uudelleen.';
+  }
 
   @override
   String get responsiveGridLayout => 'Responsiivinen ruudukkoasettelu';

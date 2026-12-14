@@ -30,73 +30,151 @@ class AppButton extends StatefulWidget {
 
 class _AppButtonState extends State<AppButton> {
   bool _hovering = false;
+
   bool _focused = false;
+
+  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+
     final textTheme = Theme.of(context).textTheme;
 
-    // Base colors per variant
-    final Color baseBg;
-    final Color fgColor;
-    final Color borderColor;
+    final disabled = widget.onPressed == null;
 
-    switch (widget.variant) {
-      case AppButtonVariant.primary:
-        baseBg = colors.primary;
-        fgColor = colors.onPrimary;
-        borderColor = Colors.transparent;
-        break;
-      case AppButtonVariant.secondary:
-        baseBg = colors.secondary;
-        fgColor = colors.onSecondary;
-        borderColor = Colors.transparent;
-        break;
-      case AppButtonVariant.subtle:
-        baseBg = Colors.transparent;
-        fgColor = colors.onSurface;
-        borderColor = colors.outline;
-        break;
+    //
+    // TAG VARIANT
+    //
+    if (widget.variant == AppButtonVariant.tag) {
+      return Semantics(
+        button: true,
+        label: widget.label,
+        child: Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: Spacing.md,
+            vertical: Spacing.sm,
+          ),
+          decoration: BoxDecoration(
+            color: colors.onSurface,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Text(
+            widget.label,
+            style: textTheme.bodyMedium?.copyWith(
+              color: colors.surface,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      );
     }
 
-    // Apply hover overlay for non-transparent variants
-    final Color bgColor = _hovering && widget.variant != AppButtonVariant.subtle
-        ? baseBg.withValues(alpha: 0.9)
-        : baseBg;
+    //
+    // PRIMARY / SECONDARY
+    //
+    final fgColor = disabled
+        ? colors.onSurface.withOpacity(0.35)
+        : colors.onSurface;
+
+    final bgColor = colors.surface;
+
+    final borderColor = _focused
+        ? AppInteractions.focusBorder.borderSide.color
+        : colors.onSurface;
+
+    Border border;
+
+    if (widget.variant == AppButtonVariant.secondary) {
+      //
+      // SOCIAL BUTTONS
+      //
+      border = Border(
+        top: BorderSide(color: borderColor, width: _pressed ? 2 : 1),
+        left: BorderSide(color: borderColor, width: 2),
+        right: BorderSide(color: borderColor, width: 2),
+        bottom: BorderSide(color: borderColor, width: _pressed ? 1 : 6),
+      );
+    } else {
+      //
+      // PRIMARY BUTTONS
+      //
+      if (_pressed) {
+        border = Border.all(color: borderColor, width: 1);
+      } else if (_hovering) {
+        border = Border(
+          top: BorderSide(color: borderColor, width: 1),
+          left: BorderSide(color: borderColor, width: 1),
+          right: BorderSide(color: borderColor, width: 1),
+          bottom: BorderSide(color: borderColor, width: 2),
+        );
+      } else {
+        border = Border(
+          top: BorderSide(color: borderColor, width: 1),
+          left: BorderSide(color: borderColor, width: 1),
+          right: BorderSide(color: borderColor, width: 1),
+          bottom: BorderSide(color: borderColor, width: 4),
+        );
+      }
+    }
 
     return Semantics(
       button: true,
+      enabled: !disabled,
       label: widget.label,
       child: Focus(
-        onFocusChange: (hasFocus) => setState(() => _focused = hasFocus),
+        onFocusChange: (value) {
+          setState(() {
+            _focused = value;
+          });
+        },
         child: MouseRegion(
-          cursor: widget.onPressed != null
-              ? SystemMouseCursors.click
-              : SystemMouseCursors.basic,
-          onEnter: (_) => setState(() => _hovering = true),
-          onExit: (_) => setState(() => _hovering = false),
+          cursor: disabled
+              ? SystemMouseCursors.basic
+              : SystemMouseCursors.click,
+          onEnter: (_) {
+            setState(() {
+              _hovering = true;
+            });
+          },
+          onExit: (_) {
+            setState(() {
+              _hovering = false;
+            });
+          },
           child: GestureDetector(
+            onTapDown: disabled
+                ? null
+                : (_) {
+                    setState(() {
+                      _pressed = true;
+                    });
+                  },
+            onTapUp: disabled
+                ? null
+                : (_) {
+                    setState(() {
+                      _pressed = false;
+                    });
+                  },
+            onTapCancel: () {
+              setState(() {
+                _pressed = false;
+              });
+            },
             onTap: widget.onPressed,
-            child: Container(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 120),
+              curve: Curves.easeOut,
               width: widget.fullWidth ? double.infinity : null,
               padding: EdgeInsets.symmetric(
                 vertical: Spacing.md,
                 horizontal: Spacing.lg,
               ),
               decoration: BoxDecoration(
-                color: widget.variant == AppButtonVariant.subtle
-                    ? (_hovering ? AppInteractions.hoverOverlay : baseBg)
-                    : bgColor,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: _focused
-                      ? AppInteractions.focusBorder.borderSide.color
-                      : borderColor,
-                  width: _focused
-                      ? AppInteractions.focusBorderWidth
-                      : AppInteractions.borderWidth,
-                ),
+                color: bgColor,
+                border: border,
+                borderRadius: BorderRadius.circular(24),
               ),
               child: Row(
                 mainAxisSize: widget.fullWidth
@@ -106,11 +184,6 @@ class _AppButtonState extends State<AppButton> {
                     ? MainAxisAlignment.center
                     : MainAxisAlignment.start,
                 children: [
-                  if (widget.icon != null) ...[
-                    Icon(widget.icon, size: IconSizes.inline, color: fgColor),
-                    SizedBox(width: Spacing.sm),
-                  ],
-                  // SHOW LOADING SPINNER WHEN isLoading IS TRUE
                   if (widget.isLoading)
                     SizedBox(
                       width: 20,
@@ -120,15 +193,20 @@ class _AppButtonState extends State<AppButton> {
                         color: fgColor,
                       ),
                     )
-                  else
-                    // SHOW LABEL TEXT WHEN NOT LOADING
+                  else ...[
                     Text(
                       widget.label,
                       style: textTheme.bodyLarge?.copyWith(
                         color: fgColor,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
+
+                    if (widget.icon != null) ...[
+                      SizedBox(width: Spacing.sm),
+                      Icon(widget.icon, size: IconSizes.inline, color: fgColor),
+                    ],
+                  ],
                 ],
               ),
             ),
@@ -139,4 +217,4 @@ class _AppButtonState extends State<AppButton> {
   }
 }
 
-enum AppButtonVariant { primary, secondary, subtle }
+enum AppButtonVariant { primary, secondary, tag }

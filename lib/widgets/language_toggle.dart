@@ -24,6 +24,8 @@ class LanguageToggle extends ConsumerWidget {
     final notMobileOrTablet = !isMobile && !isTablet;
     final modSpace = notMobileOrTablet ? 8.w : 16.w;
 
+    final showText = Responsive.width() >= 480;
+
     return DropdownButton<String>(
       value: lang,
       underline: const SizedBox(),
@@ -31,30 +33,32 @@ class LanguageToggle extends ConsumerWidget {
         DropdownMenuItem(
           value: "en",
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               FlutterCountryFlags(
-                country: Country.unitedStates, // Type-safe enum
-                width: 24.0,
-                height: 16.0,
+                country: Country.unitedStates,
+                width: 24,
+                height: 16,
                 fallbackText: localizations.languageToggleFlagError,
               ),
-              SizedBox(width: modSpace),
-              notMobileOrTablet
-                  ? Text(
-                      localizations.languageEnglish,
-                      style: textTheme.bodyLarge,
-                    )
-                  : Text(
-                      // is mobile or tablet
-                      localizations.languageEN,
-                      style: textTheme.bodyLarge,
-                    ),
+
+              if (showText) ...[
+                const SizedBox(width: 8),
+
+                Text(
+                  notMobileOrTablet
+                      ? localizations.languageEnglish
+                      : localizations.languageEN,
+                  style: textTheme.bodyLarge,
+                ),
+              ],
             ],
           ),
         ),
         DropdownMenuItem(
           value: "fi",
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Container(
                 decoration: BoxDecoration(
@@ -64,22 +68,22 @@ class LanguageToggle extends ConsumerWidget {
                 ),
                 child: FlutterCountryFlags(
                   country: Country.finland,
-                  width: 24.0,
-                  height: 16.0,
+                  width: 24,
+                  height: 16,
                   fallbackText: localizations.languageToggleFlagError,
                 ),
               ),
-              SizedBox(width: modSpace),
-              notMobileOrTablet
-                  ? Text(
-                      localizations.languageFinnish,
-                      style: textTheme.bodyLarge,
-                    )
-                  : Text(
-                      // is mobile or tablet
-                      localizations.languageFI,
-                      style: textTheme.bodyLarge,
-                    ),
+
+              if (showText) ...[
+                const SizedBox(width: 8),
+
+                Text(
+                  notMobileOrTablet
+                      ? localizations.languageFinnish
+                      : localizations.languageFI,
+                  style: textTheme.bodyLarge,
+                ),
+              ],
             ],
           ),
         ),

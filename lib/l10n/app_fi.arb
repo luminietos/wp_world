@@ -16,7 +16,7 @@
   "@myName": {
     "description": "Nimeni"
   },
-  "heroTitle": "Ohjelmistokehittäjä",
+  "heroTitle": "Ohjelmisto­­­kehittäjä",
   "@heroTitle": {
     "description": "Hero-osan otsikko"
   },
@@ -147,6 +147,24 @@
   "errorInvalidEmail": "Virheellinen sähköpostiosoite",
   "@errorInvalidEmail": {
     "description": "Virhetila viesti: sähköpostiosoite on virheellinen"
+  },
+  "unableToOpenLink": "Ei voida avata {label}.",
+  "@unableToOpenLink": {
+    "description": "Näytetään, kun ulkoista linkkiä ei voida avata",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOpeningLink": "Jotain meni vikaan avattaessa {label}. Yritä uudelleen.",
+  "@errorOpeningLink": {
+    "description": "Näytetään, kun poikkeus tapahtuu avattaessa ulkoista linkkiä",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   },
   "responsiveGridLayout": "Responsiivinen ruudukkoasettelu",
   "@responsiveGridLayout": {

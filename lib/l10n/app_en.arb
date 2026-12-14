@@ -112,10 +112,10 @@
   "@menuDescription": {
     "description": "Menu description"
   },
-"viewMyWork": "View my work",
-"@viewMyWork": {
-  "description": "View my work button label"
-},
+  "viewMyWork": "View my work",
+  "@viewMyWork": {
+    "description": "View my work button label"
+  },
   "okLabel": "OK",
   "@okLabel": {
     "description": "OK button label"
@@ -147,6 +147,24 @@
   "errorInvalidEmail": "Invalid email address",
   "@errorInvalidEmail": {
     "description": "Error message for invalid email address"
+  },
+  "unableToOpenLink": "Unable to open {label}.",
+  "@unableToOpenLink": {
+    "description": "Shown when an external link could not be opened",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOpeningLink": "Something went wrong while opening {label}. Please try again.",
+  "@errorOpeningLink": {
+    "description": "Shown when an exception occurs while opening an external link",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   },
   "responsiveGridLayout": "Responsive grid layout",
   "@responsiveGridLayout": {

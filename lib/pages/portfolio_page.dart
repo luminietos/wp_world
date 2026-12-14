@@ -22,16 +22,21 @@ class PortfolioPage extends StatefulWidget {
 }
 
 class _PortfolioPageState extends State<PortfolioPage> {
+  static const double _headerHeight = 80;
+
   final ScrollController _scrollController = ScrollController();
 
   final GlobalKey _heroKey = GlobalKey();
+
   final GlobalKey _projectsKey = GlobalKey();
+
   final GlobalKey _aboutKey = GlobalKey();
+
   final GlobalKey _skillsKey = GlobalKey();
+
   final GlobalKey _contactKey = GlobalKey();
 
-  PortfolioSection _activeSection =
-      PortfolioSection.home;
+  PortfolioSection _activeSection = PortfolioSection.home;
 
   bool _headerVisible = true;
 
@@ -41,34 +46,24 @@ class _PortfolioPageState extends State<PortfolioPage> {
   void initState() {
     super.initState();
 
-    _scrollController.addListener(
-      _handleScroll,
-    );
+    _scrollController.addListener(_handleScroll);
   }
 
-  Future<void> _scrollToSection(
-    GlobalKey key,
-  ) async {
+  Future<void> _scrollToSection(GlobalKey key) async {
     final context = key.currentContext;
 
     if (context == null) return;
 
     await Scrollable.ensureVisible(
       context,
-      duration: const Duration(
-        milliseconds: 500,
-      ),
+      duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOutCubic,
     );
   }
 
   void _handleScroll() {
-    final currentOffset =
-        _scrollController.offset;
+    final currentOffset = _scrollController.offset;
 
-    //
-    // HEADER VISIBILITY
-    //
     if (currentOffset <= 0) {
       if (!_headerVisible) {
         setState(() {
@@ -98,78 +93,51 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   void _updateActiveSection() {
     final sections = [
-      (
-        PortfolioSection.home,
-        _heroKey,
-      ),
-      (
-        PortfolioSection.projects,
-        _projectsKey,
-      ),
-      (
-        PortfolioSection.about,
-        _aboutKey,
-      ),
-      (
-        PortfolioSection.skills,
-        _skillsKey,
-      ),
-      (
-        PortfolioSection.contact,
-        _contactKey,
-      ),
+      (PortfolioSection.home, _heroKey),
+      (PortfolioSection.projects, _projectsKey),
+      (PortfolioSection.about, _aboutKey),
+      (PortfolioSection.skills, _skillsKey),
+      (PortfolioSection.contact, _contactKey),
     ];
 
-    double closestDistance =
-        double.infinity;
+    double closestDistance = double.infinity;
 
-    PortfolioSection closestSection =
-        PortfolioSection.home;
+    PortfolioSection closestSection = PortfolioSection.home;
 
     for (final section in sections) {
-      final context =
-          section.$2.currentContext;
+      final context = section.$2.currentContext;
 
-      if (context == null) continue;
+      if (context == null) {
+        continue;
+      }
 
-      final renderBox =
-          context.findRenderObject()
-              as RenderBox?;
+      final renderBox = context.findRenderObject() as RenderBox?;
 
-      if (renderBox == null) continue;
+      if (renderBox == null) {
+        continue;
+      }
 
-      final position =
-          renderBox.localToGlobal(
-            Offset.zero,
-          );
+      final position = renderBox.localToGlobal(Offset.zero);
 
-      final distance =
-          position.dy.abs();
+      final distance = position.dy.abs();
 
-      if (distance <
-          closestDistance) {
-        closestDistance =
-            distance;
+      if (distance < closestDistance) {
+        closestDistance = distance;
 
-        closestSection =
-            section.$1;
+        closestSection = section.$1;
       }
     }
 
-    if (closestSection !=
-        _activeSection) {
+    if (closestSection != _activeSection) {
       setState(() {
-        _activeSection =
-            closestSection;
+        _activeSection = closestSection;
       });
     }
   }
 
   @override
   void dispose() {
-    _scrollController.removeListener(
-      _handleScroll,
-    );
+    _scrollController.removeListener(_handleScroll);
 
     _scrollController.dispose();
 
@@ -177,70 +145,42 @@ class _PortfolioPageState extends State<PortfolioPage> {
   }
 
   @override
-  Widget build(
-    BuildContext context,
-  ) {
+  Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
           SingleChildScrollView(
-            controller:
-                _scrollController,
-            child: Column(
-              children: [
-                HeroSection(
-                  key: _heroKey,
-                ),
+            controller: _scrollController,
+            child: Padding(
+              padding: const EdgeInsets.only(top: _headerHeight),
+              child: Column(
+                children: [
+                  HeroSection(
+                    key: _heroKey,
+                    onViewWorkPressed: () => _scrollToSection(_projectsKey),
+                    onLetsChatPressed: () => _scrollToSection(_contactKey),
+                  ),
 
-                ProjectsSection(
-                  key: _projectsKey,
-                ),
+                  ProjectsSection(key: _projectsKey),
 
-                AboutSection(
-                  key: _aboutKey,
-                  skillsKey:
-                      _skillsKey,
-                ),
+                  AboutSection(key: _aboutKey, skillsKey: _skillsKey),
 
-                ContactSection(
-                  key: _contactKey,
-                ),
+                  ContactSection(key: _contactKey),
 
-                const Footer(),
-              ],
+                  const Footer(),
+                ],
+              ),
             ),
           ),
 
           FloatingHeader(
-            activeSection:
-                _activeSection,
-            visible:
-                _headerVisible,
-
-            onHomeTap: () =>
-                _scrollToSection(
-                  _heroKey,
-                ),
-
-            onProjectsTap:
-                () => _scrollToSection(
-                  _projectsKey,
-                ),
-
-            onAboutTap: () =>
-                _scrollToSection(
-                  _aboutKey,
-                ),
-
-            onSkillsTap:
-                () => _scrollToSection(
-                  _skillsKey,
-                ),
-
-            onContactTap:
-                () => _scrollToSection(
-                  _contactKey,
-                ),
+            activeSection: _activeSection,
+            visible: _headerVisible,
+            onHomeTap: () => _scrollToSection(_heroKey),
+            onProjectsTap: () => _scrollToSection(_projectsKey),
+            onAboutTap: () => _scrollToSection(_aboutKey),
+            onSkillsTap: () => _scrollToSection(_skillsKey),
+            onContactTap: () => _scrollToSection(_contactKey),
           ),
         ],
       ),

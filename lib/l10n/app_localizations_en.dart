@@ -121,6 +121,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorInvalidEmail => 'Invalid email address';
 
   @override
+  String unableToOpenLink(String label) {
+    return 'Unable to open $label.';
+  }
+
+  @override
+  String errorOpeningLink(String label) {
+    return 'Something went wrong while opening $label. Please try again.';
+  }
+
+  @override
   String get responsiveGridLayout => 'Responsive grid layout';
 
   @override

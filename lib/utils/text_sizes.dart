@@ -25,4 +25,12 @@ class TextSizes {
   static double get h2Desktop => 32.0;
   static double get h3Desktop => 24.0;
   static double get h4Desktop => 20.0;
+
+  // DISPLAY SCALE
+
+  static double get displayXs => 52.0;
+  static double get displaySm => 68.0;
+  static double get displayMd => 92.0;
+  static double get displayLg => 120.0;
+  static double get displayXl => 132.0;
 }

@@ -49,7 +49,10 @@ class MobileDrawer extends StatelessWidget {
                       AppIconButton(
                         icon: Icons.menu,
                         semanticsLabel: localizations.openMenu,
-                        variant: AppIconButtonVariant.subtle,
+                        iconColor: colors.onSurface,
+                        borderColor: colors.onSurface,
+                        hoverIconColor: colors.onSurface,
+                        hoverBackgroundColor: colors.onSurface,
                         onPressed: () => Scaffold.of(context).openEndDrawer(),
                       ),
                     ],
@@ -107,7 +110,7 @@ class MobileDrawer extends StatelessWidget {
                     child: AppButton(
                       label: localizations.closeMenu,
                       icon: Icons.close,
-                      variant: AppButtonVariant.subtle,
+                      variant: AppButtonVariant.primary,
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                   ),
