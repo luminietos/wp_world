@@ -14,6 +14,7 @@ import 'package:wp_world/sections/about_section.dart';
 import 'package:wp_world/sections/contact_section.dart';
 import 'package:wp_world/sections/projects_section.dart';
 import 'package:wp_world/sections/hero_section.dart';
+import 'package:wp_world/utils/url_launcher_helper.dart';
 
 @RoutePage()
 class PortfolioPage extends StatefulWidget {
@@ -164,7 +165,25 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
                   ContactSection(key: _contactKey),
 
-                  const Footer(),
+                  Footer(
+                    onEmailTap: () => _scrollToSection(_contactKey),
+                    onProjectsTap: () => _scrollToSection(_projectsKey),
+                    onLinkedInTap: () {
+                      UrlLauncherHelper.openExternalUrl(
+                        context: context,
+                        url: 'https://linkedin.com/in/wilmapaloheimo',
+                        label: localizations.contactLinkedIn,
+                      );
+                    },
+
+                    onGitHubTap: () {
+                      UrlLauncherHelper.openExternalUrl(
+                        context: context,
+                        url: 'https://github.com/luminietos',
+                        label: localizations.skillsToolsGitHub,
+                      );
+                    },
+                  ),
                 ],
               ),
             ),

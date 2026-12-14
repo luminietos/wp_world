@@ -9,7 +9,7 @@ import 'package:wp_world/widgets/layout/portfolio_container.dart';
 import 'package:wp_world/utils/spacing.dart';
 
 import 'package:wp_world/widgets/components/app_button.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:wp_world/utils/url_launcher_helper.dart';
 
 import 'package:wp_world/widgets/hero/hero_what_card.dart';
 import 'package:wp_world/widgets/hero/hero_who_card.dart';
@@ -17,40 +17,6 @@ import 'package:wp_world/widgets/hero/hero_who_card.dart';
 class HeroSection extends StatelessWidget {
   final VoidCallback onViewWorkPressed;
   final VoidCallback onLetsChatPressed;
-
-  // ERROR MESSAGES
-  static Future<void> _openExternalUrl({
-    required BuildContext context,
-    required String url,
-    required String label,
-  }) async {
-    try {
-      final uri = Uri.parse(url);
-      final localizations = AppLocalizations.of(context)!;
-      final success = await launchUrl(uri, webOnlyWindowName: '_blank');
-
-      if (!success && context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              localizations.unableToOpenLink(label),
-            ), // Error msg for inability to open link
-          ),
-        );
-      }
-    } catch (error) {
-      if (context.mounted) {
-        final localizations = AppLocalizations.of(context)!;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              localizations.errorOpeningLink(label),
-            ), // Error msg for invalid URL
-          ),
-        );
-      }
-    }
-  }
 
   const HeroSection({
     super.key,
@@ -119,14 +85,14 @@ class _LargeHeroLayout extends StatelessWidget {
                     backgroundColor: const Color(0xFFC56E32),
                     foregroundColor: const Color(0xFFF5D5BF),
                     onLinkedInPressed: () {
-                      HeroSection._openExternalUrl(
+                      UrlLauncherHelper.openExternalUrl(
                         context: context,
                         url: 'https://linkedin.com/in/wilmapaloheimo',
                         label: localizations.contactLinkedIn,
                       );
                     },
                     onGithubPressed: () {
-                      HeroSection._openExternalUrl(
+                      UrlLauncherHelper.openExternalUrl(
                         context: context,
                         url: 'https://github.com/luminietos',
                         label: localizations.skillsToolsGitHub,
@@ -202,7 +168,9 @@ class _SmallHeroLayout extends StatelessWidget {
     final hero = context.findAncestorWidgetOfExactType<HeroSection>()!;
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: Spacing.xl),
+      padding: EdgeInsets.only(
+        top: Spacing.xxxl,
+      ), // no space on the bottom so the editorial div is attached!)
       child: Column(
         children: [
           Padding(

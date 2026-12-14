@@ -22,7 +22,7 @@ class AppShellPage extends StatelessWidget {
           ),
 
           // stuck to the bottom of the screen
-          const Footer(),
+          // const Footer(),
         ],
       ),
     );
