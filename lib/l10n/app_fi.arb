@@ -210,6 +210,18 @@
   "@heroBlockWhatDescription": {
     "description": "Hero-lohkon kuvaus 'Mitä' osaa varten"
   },
+  "editorialDivWhatNdHow": "Mitä Teen, ja Miten Teen Sen",
+  "@editorialDivWhatNdHow": {
+    "description": "Väliotsikko"
+  },
+  "editorialDivSkills": "Taitoni, ja Minä",
+  "@editorialDivSkills": {
+    "description": "Väliotsikko"
+  },
+  "editorialDivStatus": "Missä Olen ja Minne Menen",
+  "@editorialDivStatus": {
+    "description": "Väliotsikko"
+  },
   "aboutIntroHeading": "Tietoa minusta",
   "@aboutIntroHeading": {
     "description": "Minusta-sivun otsikko"

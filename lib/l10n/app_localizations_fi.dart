@@ -170,6 +170,15 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kehittäjä, Suunnittelija, Saavutettavuusvälittäjä';
 
   @override
+  String get editorialDivWhatNdHow => 'Mitä Teen, ja Miten Teen Sen';
+
+  @override
+  String get editorialDivSkills => 'Taitoni, ja Minä';
+
+  @override
+  String get editorialDivStatus => 'Missä Olen ja Minne Menen';
+
+  @override
   String get aboutIntroHeading => 'Tietoa minusta';
 
   @override

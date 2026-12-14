@@ -169,6 +169,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Developer, Designer, Accessibility Advocate';
 
   @override
+  String get editorialDivWhatNdHow => 'What I Do, And How I Do It';
+
+  @override
+  String get editorialDivSkills => 'Me, My Skills, and I';
+
+  @override
+  String get editorialDivStatus => 'Where I’ve Been & Where I’m Going';
+
+  @override
   String get aboutIntroHeading => 'About me';
 
   @override

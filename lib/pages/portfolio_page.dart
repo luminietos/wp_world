@@ -2,8 +2,10 @@
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:wp_world/l10n/app_localizations.dart';
 
 import 'package:wp_world/models/navigation/portfolio_section.dart';
+import 'package:wp_world/widgets/layout/editorial_divider.dart';
 
 import 'package:wp_world/widgets/layout/floating_header.dart';
 import 'package:wp_world/widgets/layout/footer.dart';
@@ -23,23 +25,14 @@ class PortfolioPage extends StatefulWidget {
 
 class _PortfolioPageState extends State<PortfolioPage> {
   static const double _headerHeight = 80;
-
   final ScrollController _scrollController = ScrollController();
-
   final GlobalKey _heroKey = GlobalKey();
-
   final GlobalKey _projectsKey = GlobalKey();
-
   final GlobalKey _aboutKey = GlobalKey();
-
   final GlobalKey _skillsKey = GlobalKey();
-
   final GlobalKey _contactKey = GlobalKey();
-
   PortfolioSection _activeSection = PortfolioSection.home;
-
   bool _headerVisible = true;
-
   double _lastOffset = 0;
 
   @override
@@ -106,13 +99,11 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
     for (final section in sections) {
       final context = section.$2.currentContext;
-
       if (context == null) {
         continue;
       }
 
       final renderBox = context.findRenderObject() as RenderBox?;
-
       if (renderBox == null) {
         continue;
       }
@@ -120,10 +111,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
       final position = renderBox.localToGlobal(Offset.zero);
 
       final distance = position.dy.abs();
-
       if (distance < closestDistance) {
         closestDistance = distance;
-
         closestSection = section.$1;
       }
     }
@@ -146,6 +135,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: Stack(
         children: [
@@ -161,9 +152,15 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     onLetsChatPressed: () => _scrollToSection(_contactKey),
                   ),
 
+                  EditorialDivider(title: localizations.editorialDivWhatNdHow),
+
                   ProjectsSection(key: _projectsKey),
 
+                  EditorialDivider(title: localizations.editorialDivSkills),
+
                   AboutSection(key: _aboutKey, skillsKey: _skillsKey),
+
+                  EditorialDivider(title: localizations.editorialDivStatus),
 
                   ContactSection(key: _contactKey),
 

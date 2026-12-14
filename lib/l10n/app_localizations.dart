@@ -398,6 +398,24 @@ abstract class AppLocalizations {
   /// **'Developer, Designer, Accessibility Advocate'**
   String get heroBlockWhoDescription;
 
+  /// Editorial division title
+  ///
+  /// In en, this message translates to:
+  /// **'What I Do, And How I Do It'**
+  String get editorialDivWhatNdHow;
+
+  /// Editorial division title
+  ///
+  /// In en, this message translates to:
+  /// **'Me, My Skills, and I'**
+  String get editorialDivSkills;
+
+  /// Editorial division title
+  ///
+  /// In en, this message translates to:
+  /// **'Where I’ve Been & Where I’m Going'**
+  String get editorialDivStatus;
+
   /// About me heading
   ///
   /// In en, this message translates to:

@@ -210,6 +210,18 @@
   "@heroBlockWhoDescription": {
     "description": "Hero block description for 'Who'"
   },
+"editorialDivWhatNdHow": "What I Do, And How I Do It",
+"@editorialDivWhatNdHow": {
+  "description": "Editorial division title"
+},
+"editorialDivSkills": "Me, My Skills, and I",
+"@editorialDivSkills": {
+  "description": "Editorial division title"
+},
+"editorialDivStatus": "Where I’ve Been & Where I’m Going",
+"@editorialDivStatus": {
+  "description": "Editorial division title"
+},
   "aboutIntroHeading": "About me",
   "@aboutIntroHeading": {
     "description": "About me heading"
